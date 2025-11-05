@@ -1,0 +1,290 @@
+# Errors
+ntf-error-dialog-unknown = <i>⚠️ Произошла ошибка. Диалог перезапущен</i>
+ntf-error-connect-remnawave = <i>⚠️ Ошибка: Не удалось подключиться к Remnawave</i>
+ntf-error-log-not-found = <i>⚠️ Ошибка: Лог файл не найден</i>
+
+
+# Events
+ntf-event-error =
+    #EventError
+
+    <b>🔅 Событие: Произошла ошибка!</b>
+    
+    { $user -> 
+    [1]
+    { hdr-user }
+    { frg-user-info }
+    *[0] { empty }
+    }
+
+    { hdr-error }
+    <blockquote>
+    { $error }
+    </blockquote>
+
+ntf-event-error-webhook =
+    #EventError
+
+    <b>🔅 Событие: Зафиксирована ошибка вебхука!</b>
+
+    { hdr-error }
+    <blockquote>
+    { $error }
+    </blockquote>
+
+ntf-event-bot-startup =
+    #EventBotStarted
+
+    <b>🔅 Событие: Бот запущен!</b>
+
+    <blockquote>
+    • <b>Режим доступа</b>: { access-mode }
+    </blockquote>
+
+ntf-event-bot-shutdown =
+    #EventBotShutdown
+
+    <b>🔅 Событие: Бот остановлен!</b>
+
+ntf-event-new-user =
+    #EventNewUser
+
+    <b>🔅 Событие: Новый пользователь!</b>
+
+    { hdr-user }
+    { frg-user-info }
+
+ntf-event-subscription-trial =
+    #EventTrialGetted
+
+    <b>🔅 Событие: Получение пробной подписки!</b>
+
+    { hdr-user }
+    { frg-user-info }
+    
+    { hdr-plan }
+    { frg-plan-snapshot }
+
+ntf-event-subscription-new =
+    #EventSubscriptionNew
+
+    <b>🔅 Событие: Покупка подписки!</b>
+
+    { hdr-payment }
+    { frg-payment-info }
+
+    { hdr-user }
+    { frg-user-info }
+
+    { hdr-plan }
+    { frg-plan-snapshot }
+
+ntf-event-subscription-renew =
+    #EventSubscriptionRenew
+
+    <b>🔅 Событие: Продление подписки!</b>
+    
+    { hdr-payment }
+    { frg-payment-info }
+
+    { hdr-user }
+    { frg-user-info }
+
+    { hdr-plan }
+    { frg-plan-snapshot }
+
+ntf-event-subscription-change =
+    #EventSubscriptionChange
+
+    <b>🔅 Событие: Изменение подписки!</b>
+
+    { hdr-payment }
+    { frg-payment-info }
+
+    { hdr-user }
+    { frg-user-info }
+
+    { hdr-plan }
+    { frg-plan-snapshot-comparison }
+
+ntf-event-node-connection-lost =
+    #EventNode
+
+    <b>🔅 Событие: Соединение с узлом потеряно!</b>
+
+    { hdr-node }
+    { frg-node-info }
+
+ntf-event-node-connection-restored =
+    #EventNode
+
+    <b>🔅 Событие: Cоединение с узлом восстановлено!</b>
+
+    { hdr-node }
+    { frg-node-info }
+
+ntf-event-node-traffic =
+    #EventNode
+
+    <b>🔅 Событие: Узел достиг порога лимита трафика!</b>
+
+    { hdr-node }
+    { frg-node-info }
+
+# ntf-event-user-sync =
+#     #EventUser
+
+#     <b>🔅 Событие: Синхронизация пользователя!</b>
+
+#     { hdr-user }
+#     { frg-user-info }
+
+#     { hdr-subscription }
+#     { frg-subscription-details }
+
+# ntf-event-user-deleted =
+#     #EventUser
+
+#     <b>🔅 Событие: Пользователь удален из панели!</b>
+
+#     { hdr-user }
+#     { frg-user-info }
+
+#     { hdr-subscription }
+#     { frg-subscription-details }
+
+ntf-event-user-first-connected =
+    #EventUser
+
+    <b>🔅 Событие: Первое подключение пользователя!</b>
+
+    { hdr-user }
+    { frg-user-info }
+
+    { hdr-subscription }
+    { frg-subscription-details }
+
+ntf-event-user-expiring =
+    <b>⚠️ Внимание! Ваша подписка истекает через { unit-day }.</b>
+
+ntf-event-user-expired =
+    <b>⛔ Внимание! Доступ приостановлен — VPN не работает.</b>
+
+    Ваша подписка истекла, продлите ее, чтобы продолжить пользоваться VPN!
+
+ntf-event-user-limited =
+    <b>⛔ Внимание! Доступ приостановлен — VPN не работает.</b>
+
+    Вы исчерпали лимит трафика, продлите подписку, чтобы продолжить пользоваться VPN!
+
+ntf-event-user-hwid-added =
+    #EventUserHwid
+
+    <b>🔅 Событие: Добавлено новое устройство у пользователя!</b>
+
+    { hdr-user }
+    { frg-user-info }
+
+    { hdr-hwid }
+    { frg-user-hwid }
+
+ntf-event-user-hwid-deleted =
+    #EventUserHwid
+
+    <b>🔅 Событие: Удалено устройство у пользователя!</b>
+
+    { hdr-user }
+    { frg-user-info }
+
+    { hdr-hwid }
+    { frg-user-hwid }
+
+
+# Notifications
+ntf-double-click-confirm = <i>⚠️ Нажмите еще раз, чтобы подтвердить действие</i>
+ntf-channel-join-required = ❇️ Подпишитесь на наш канал и получайте <b>бесплатные дни, акции и новости</b>! После подписки нажмите кнопку «Подтвердить».
+ntf-channel-join-error = <i>⚠️ Мы не видим вашу подписку на канал. Проверьте, что вы подписались, и попробуйте еще раз.</i>
+ntf-rules-accept-required = ⚠️ <b>Перед использованием сервиса, пожалуйста, ознакомьтесь и примите <a href="{ $url }">Условия использования</a> сервиса.</b>
+ntf-throttling-many-requests = <i>⚠️ Вы отправляете слишком много запросов, пожалуйста, подождите немного</i>
+
+ntf-connect-not-available =
+    ⚠️ { $status -> 
+    [LIMITED] Вы израсходовали весь доступный объем трафика. Теперь ваш доступ ограничен до покупки новой подписки.
+    [EXPIRED] Срок действия вашей подписки истек. Чтобы продолжить пользоваться сервисом, продлите подписку или оформите новую.
+    *[OTHER] Произошла ошибка при проверке статуса или ваша подписка была отключена. Попробуйте обновить данные или обратиться в поддержку.
+    }
+
+ntf-user-not-found = <i>❌ Пользователь не найден</i>
+ntf-user-transactions-empty = <i>❌ Список транзакций пуст</i>
+ntf-user-subscription-empty = <i>❌ Текущая подписка не найдена</i>
+ntf-user-devices-empty = <i>❌ Список устройств пуст</i>
+ntf-user-invalid-number = <i>❌ Некорректное число</i>
+ntf-user-allowed-plans-empty = <i>❌ Нет доступных планов для предоставления доступа</i>
+ntf-user-message-success = <i>✅ Сообщение успешно отправлено</i>
+ntf-user-message-not-sent = <i>❌ Не удалось отправить сообщение</i>
+
+
+ntf-user-invalid-expire-time = <i>❌ Невозможно { $operation ->
+    [ADD] продлить подписку на указанное количество дней
+    *[SUB] уменьшить срок подписки на указанное количество дней
+    } </i>
+
+
+ntf-access-denied = <i>🚧 Бот в режиме обслуживания, попробуйте позже</i>
+ntf-access-denied-registration = <i>❌ Регистрация новых пользователей отключена</i>
+ntf-access-denied-purchasing = <i>🚧 Бот в режиме обслуживания, Вам придет уведомление когда бот снова будет доступен</i>
+ntf-access-allowed = <i>❇️ Весь функционал бота снова доступен, спасибо за ожидание</i>
+ntf-access-invalid-link = <i>❌ Некорректная ссылка</i>
+ntf-access-link-saved = <i>✅ Ссылка успешно обновлена</i>
+
+ntf-plan-invalid-name = <i>❌ Некорректное имя</i>
+ntf-plan-invalid-number = <i>❌ Некорректное число</i>
+ntf-plan-trial-once-duration = <i>❌ Пробный план может иметь только одну длительность</i>
+ntf-plan-trial-already-exists = <i>❌ Пробный план уже существует</i>
+ntf-plan-duration-already-exists = <i>❌ Такая длительность уже существует</i>
+ntf-plan-duration-last = <i>❌ Нельзя удалить последнюю длительность</i>
+ntf-plan-save-error = <i>❌ Ошибка сохранения плана</i>
+ntf-plan-name-already-exists = <i>❌ План с таким именем уже существует</i>
+ntf-plan-invalid-user-id = <i>❌ Некорректный ID пользователя</i>
+ntf-plan-no-user-found = <i>❌ Пользователь не найден</i>
+ntf-plan-user-already-allowed = <i>❌ Пользователь уже добавлен в список разрешенных</i>
+ntf-plan-confirm-delete = <i>⚠️ Нажмите еще раз, чтобы удалить</i>
+ntf-plan-updated-success = <i>✅ План успешно обновлен</i>
+ntf-plan-created-success = <i>✅ План успешно создан</i>
+ntf-plan-deleted-success = <i>✅ План успешно удален</i>
+
+ntf-gateway-not-configured = <i>❌ Платежный шлюз не настроен</i>
+ntf-gateway-not-configurable = <i>❌ Платежный шлюз не имеет настроек</i>
+ntf-gateway-field-wrong-value = <i>❌ Некорректное значение</i>
+ntf-gateway-test-payment-created = <i>✅ <a href="{ $url }">Тестовый платеж</a> успешно создан</i>
+ntf-gateway-test-payment-error = <i>❌ Произошла ошибка при создании тестового платежа</i>
+ntf-gateway-test-payment-confirmed = <i>✅ Тестовый платеж успешно обработан</i>
+
+ntf-subscription-plans-not-available = <i>❌ Нет доступных планов</i>
+ntf-subscription-gateways-not-available = <i>❌ Нет доступных платежных систем</i>
+ntf-subscription-renew-plan-unavailable = <i>❌ Ваш план устарел и не доступен для продления</i>
+ntf-subscription-payment-creation-failed = <i>❌ Произошла ошибка при создании платежа, попробуйте позже</i>
+
+ntf-broadcast-list-empty = <i>❌ Список рассылок пуст</i>
+ntf-broadcast-audience-not-available = <i>❌ Нет доступных пользователей для выбранной аудитории</i>
+ntf-broadcast-audience-not-active = <i>❌ Нет пользователей у которых есть АКТИВНАЯ подписка с данным планом</i>
+ntf-broadcast-plans-not-available = <i>❌ Нет доступных планов</i>
+ntf-broadcast-empty-content = <i>❌ Контент пустой.</i>
+ntf-broadcast-wrong-content = <i>❌ Некорректный контент</i>
+ntf-broadcast-content-saved = <i>✅ Контент сообщения успешно сохранен</i>
+ntf-broadcast-preview = { $content }
+ntf-broadcast-not-cancelable = <i>❌ Рассылка не может быть отменена</i>
+ntf-broadcast-canceled = <i>✅ Рассылка успешно отменена</i>
+ntf-broadcast-deleting = <i>⚠️ Идет удаление всех отправленных сообщений</i>
+ntf-broadcast-already-deleted = <i>❌ Рассылка находится в процессе удаления или уже удалена</i>
+
+ntf-broadcast-deleted-success =
+    ✅ Рассылка <code>{ $task_id }</code> успешно удалена.
+
+    <blockquote>
+    • <b>Всего сообщений</b>: { $total_count }
+    • <b>Успешно удалено</b>: { $deleted_count }
+    • <b>Не удалось удалить</b>: { $failed_count }
+    </blockquote>
+
+ntf-trial-unavailable = <i>❌ Пробная подписка временно недоступна</i>
